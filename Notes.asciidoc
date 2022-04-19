@@ -84,7 +84,7 @@ L.bindObject(Object -> rename, ...)
 == Thoughts
 
 I found the macros highly daunting.
-Maybe they should be rewritten using a pattern matching library.
+Maybe they should be rewritten using a pattern matching library, or at least should be simplified more in some way.
 
 I don't like the inconsistency between `-> constructor` and `~`.
 
