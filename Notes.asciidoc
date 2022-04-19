@@ -73,6 +73,12 @@ This syntax still works.
 Defaults for `namespace` would differ per `bindXXX` macro, as it is now.
 It would probably be beneficial to allow for nested `namespace` assigning as well, for example if you want to have n-level namespaces or a namespace within a module. The applications I put here aren't very convincing, but I believe there are real applications for it. 
 
+Maybe it is also best to no longer support the inline syntax since IMO it doesn't fit well
+[source,nim]
+----
+L.bindObject(Object -> rename, ...)
+----
+
 == Thoughts
 
 I found the macros highly daunting.
