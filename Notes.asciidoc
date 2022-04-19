@@ -50,13 +50,15 @@ Maybe it can be replaced with this:
 ----
 L.bindObject(namespace=""):
   Object -> rename:
-    objmethod(getter? setter?) -> rename
+    objmethod(get, set) -> rename
     objmethod -> rename
-    objmethod(construct?)
-    objmethod(destruct?)
+    objmethod(construct)
+    objmethod(destruct)
     [objmethod]
     objmethod[generic, generic]
 ----
+Not sure about the names.
+`namespace` can probably be renamed into `table`, but that is somewhat obscure and confusing.
 
 == Thoughts
 
