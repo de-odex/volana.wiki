@@ -98,4 +98,5 @@ I think the accquote stripping should not be done, as it is sometimes important 
 == Things I think can be done
 
 * `luaCtx` can be lifted into each of the `bindXXX` macros, giving `luaCtx: PState, arg: varargs[untyped]` instead, since all of them need the context anyway.
+** `luaCtx` must be an identifier anyway, though.
 * The macros are probably best rewritten as they seem very unnecessarily complex.
