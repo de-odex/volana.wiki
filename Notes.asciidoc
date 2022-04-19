@@ -55,7 +55,10 @@ L.bindObject(namespace=""):
     objmethod[generic, generic]
 ----
 Not sure about the names.
+
 `namespace` can probably be renamed into `table`, but that is somewhat obscure and confusing.
+Defaults for `namespace` would differ per bindXXX method, as it is now.
+It would probably be beneficial to allow for nested `namespace` assigning as well, for example if you want to have n-level namespaces or a namespace within a module. The applications I put here aren't very convincing, but I believe there are real applications for it. 
 
 == Thoughts
 
