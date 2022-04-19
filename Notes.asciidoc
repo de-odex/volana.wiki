@@ -1,0 +1,79 @@
+= Notes
+:source-highlighter: rouge
+
+== General stuff
+
+DSL rules:
+
+* All combinations can be renamed.
+* Combinations that can be bound:
+** functions
+*** into custom namespaces
+*** generics
+*** closures
+** objects
+*** functions as methods
+*** functions as getter/setter
+*** functions as constructor/destructor
+** constants
+*** into custom namespaces
+** enums
+*** into global namespace instead of own namespace
+
+These can be collated into this instead to simplify:
+
+* All combinations
+** can be renamed
+** can be assigned a custom namespace or put in the global one
+* Combinations that can be bound:
+** functions
+*** generics
+*** closures
+** objects
+*** functions as methods
+*** functions as getter/setter
+*** functions as constructor/destructor
+*** note: these do not get namespace changes, naturally...
+** constants
+** enums
+
+Maybe like this:
+[source,nim]
+----
+L.bindXXX(namespace=""):
+  ...
+----
+
+Object syntax is still somewhat hairy to deal with in such case.
+Maybe it can be replaced with this:
+[source,nim]
+----
+L.bindObject(namespace=""):
+  Object -> rename:
+    objmethod(getter? setter?) -> rename
+    objmethod -> rename
+    objmethod(construct?)
+    objmethod(destruct?)
+    [objmethod]
+    objmethod[generic, generic]
+----
+
+== Thoughts
+
+I found the macros highly daunting.
+
+I don't like the inconsistency between `-> constructor` and `~`.
+
+Code in a string is somewhat crazy, I would say.
+This should be revised into quote do: or similar.
+
+`nloDebug` is probably unnecessary. There is `--expandMacro` or `expandMacros`.
+
+I think the accquote stripping should not be done, as it is sometimes important and not something that affects the generated code if left in, whilst removing it can affect the generated code.
+
+A lot of the code is just DSL AST checking so far from what I've read.
+
+== Things I think can be done
+
+* `luaCtx` can be lifted into each of the `bindXXX` macros, giving `luaCtx: PState, arg: varargs[untyped]` instead, since all of them need the context anyway.
+* The macros are probably best rewritten as they seem very unnecessarily complex.
