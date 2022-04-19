@@ -32,6 +32,7 @@ These can be collated into this instead to simplify:
 *** functions as getter/setter
 *** functions as constructor/destructor
 *** note: these do not get namespace changes, naturally...
+*** note: I'm not sure whether we should support closures bound to objects, since, well, it doesn't make much sense
 ** constants
 ** enums
 *** values can be dumped into specified namespace instead
