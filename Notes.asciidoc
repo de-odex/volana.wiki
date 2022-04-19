@@ -22,6 +22,7 @@ These can be collated into this instead to simplify:
 * All combinations
 ** can be renamed
 ** can be assigned a custom namespace or put in the global one
+*** by default, global
 * Combinations that can be bound:
 ** functions
 *** generics
@@ -33,6 +34,8 @@ These can be collated into this instead to simplify:
 *** note: these do not get namespace changes, naturally...
 ** constants
 ** enums
+*** values can be dumped into specified namespace instead
+**** "asConstant"?
 
 Maybe like this:
 [source,nim]
@@ -56,6 +59,16 @@ L.bindObject(namespace=""):
 ----
 Not sure about the names.
 
+What happens if `objmethod` is both a get/set/construct/destruct and a closure/generic? What should the syntax be?
+[source,nim]
+----
+L.bindObject(namespace=""):
+  Object -> rename:
+    [objmethod](get, set)
+    objmethod[generic, generic](get, set)
+----
+This syntax still works.
+
 `namespace` can probably be renamed into `table`, but that is somewhat obscure and confusing.
 Defaults for `namespace` would differ per `bindXXX` macro, as it is now.
 It would probably be beneficial to allow for nested `namespace` assigning as well, for example if you want to have n-level namespaces or a namespace within a module. The applications I put here aren't very convincing, but I believe there are real applications for it. 
@@ -63,6 +76,7 @@ It would probably be beneficial to allow for nested `namespace` assigning as wel
 == Thoughts
 
 I found the macros highly daunting.
+Maybe they should be rewritten using a pattern matching library.
 
 I don't like the inconsistency between `-> constructor` and `~`.
 
