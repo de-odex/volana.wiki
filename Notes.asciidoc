@@ -64,7 +64,7 @@ I found the macros highly daunting.
 I don't like the inconsistency between `-> constructor` and `~`.
 
 Code in a string is somewhat crazy, I would say.
-This should be revised into quote do: or similar.
+This should be revised into `quote do:` or similar.
 
 `nloDebug` is probably unnecessary. There is `--expandMacro` or `expandMacros`.
 
