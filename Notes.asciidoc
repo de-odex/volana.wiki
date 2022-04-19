@@ -1,5 +1,13 @@
 == General stuff
 
+The overall goal is to make it easier to understand the bind macros.
+Step 1 is to simplify DSL processing.
+Next steps would be to simplify the generation of the typed macro after processing the DSL.
+Then to document the typed macro behaviour.
+Split the main module into slices, so it isn't a massive blob of macros.
+Improve documentation and comments across the whole library.
+Add more whitespace as it is hard to follow the code without.
+
 DSL rules:
 
 * All combinations can be renamed.
