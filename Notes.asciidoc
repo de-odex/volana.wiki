@@ -95,8 +95,6 @@ This should be revised into `quote do:` or similar.
 
 I think the accquote stripping should not be done, as it is sometimes important and not something that affects the generated code if left in, whilst removing it can affect the generated code.
 
-A lot of the code is just DSL AST checking so far from what I've read.
-
 == Things I think can be done
 
 * `luaCtx` can be lifted into each of the `bindXXX` macros, giving `luaCtx: PState, arg: varargs[untyped]` instead, since all of them need the context anyway.
